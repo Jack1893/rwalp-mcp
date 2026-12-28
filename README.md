@@ -44,8 +44,8 @@ Built for AI agents (Antigravity, ChatGPT, Codex, Claude, Cursor, Windsurf, Open
 | Pair | Chain | TVL | 24h Vol | 7d Markout $/1k | 7d Total Markout |
 | --- | --- | ---: | ---: | ---: | ---: |
 | [USO/USDG](https://rwalp.app/stock/uso) | robinhood | $2.4K | $130.1K | **+$154.95** | +$373.16 |
-| [BNCB/USDT](https://rwalp.app/stock/bnc) | bsc | $7.4K | $143.6K | **+$64.99** | +$480.65 |
-| [BNCB/USDT](https://rwalp.app/stock/bnc) | bsc | $4.4K | $77.0K | **+$46.11** | +$201.95 |
+| [BNCB/USDT](https://rwalp.app/stock/bnc) | bsc | $7.4K | $143.8K | **+$64.80** | +$480.65 |
+| [BNCB/USDT](https://rwalp.app/stock/bnc) | bsc | $4.4K | $77.1K | **+$46.04** | +$201.95 |
 <!-- LIVE-POOLS-END -->
 
 ### Embeddable Live Yield Badges (SVG)

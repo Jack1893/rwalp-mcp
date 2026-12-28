@@ -1,6 +1,7 @@
 # RWA LP Pools API & Remote MCP Server (`app.rwalp/rwalp-mcp`)
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-app.rwalp%2Frwalp--mcp-7460ff)](https://registry.modelcontextprotocol.io/v0/servers?search=rwalp)
+[![Glama MCP Connector](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-10b981)](https://rwalp.app/openapi.json)
 [![Live Docs](https://img.shields.io/badge/Docs-rwalp.app%2Fdocs-3b82f6)](https://rwalp.app/docs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate)](./LICENSE)
@@ -15,7 +16,15 @@ Built for AI agents (Antigravity, ChatGPT, Codex, Claude, Cursor, Windsurf, Open
 - **Compact Pools REST API:** `https://rwalp.app/api/pools.json`
 - **OpenAPI 3.1 Specification:** `https://rwalp.app/openapi.json`
 - **Agent Skill Guide:** `https://rwalp.app/skill.md`
+- **Glama Live Directory & Score (Grade A):** https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp
+- **AI Catalog / Server Card:** `https://rwalp.app/.well-known/ai-catalog.json` · `https://rwalp.app/.well-known/mcp/server-card.json`
 - **Free vs Pro Plans:** https://rwalp.app/pricing
+
+### Inspect & Test Online on Glama
+
+[![RWA LP Terminal MCP connector](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp)
+
+You can browse all 5 exposed tools, inspect live uptime and quality scores, or test `https://rwalp.app/mcp` directly in your browser using the [Glama MCP Connector listing](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp) and [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ---
 

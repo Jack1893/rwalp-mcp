@@ -2,6 +2,7 @@
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-app.rwalp%2Frwalp--mcp-7460ff)](https://registry.modelcontextprotocol.io/v0/servers?search=rwalp)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp)
+[![mcptry](https://mcptry.com/badge/app.rwalp/rwalp-mcp)](https://mcptry.com/servers/app.rwalp/rwalp-mcp)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-10b981)](https://rwalp.app/openapi.json)
 [![Live Docs](https://img.shields.io/badge/Docs-rwalp.app%2Fdocs-3b82f6)](https://rwalp.app/docs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate)](./LICENSE)

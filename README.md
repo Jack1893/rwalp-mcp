@@ -7,6 +7,8 @@
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-10b981)](https://rwalp.app/openapi.json)
 [![Live Docs](https://img.shields.io/badge/Docs-rwalp.app%2Fdocs-3b82f6)](https://rwalp.app/docs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate)](./LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-jack1893-rwalp-mcp-5a7a4195/badge.svg)](https://www.tensorblock.co/mcp/servers/github-jack1893-rwalp-mcp-5a7a4195)
+
 
 **Free REST JSON API + zero-install Remote MCP Server for live on-chain RWA (Real-World Asset) liquidity pools — tokenized US stocks & ETFs across Ethereum, Solana, Base, BNB Smart Chain (BSC), and Robinhood Chain.**
 

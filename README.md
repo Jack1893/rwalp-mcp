@@ -1,6 +1,7 @@
 # RWA LP Pools API & Remote MCP Server (`app.rwalp/rwalp-mcp`)
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-app.rwalp%2Frwalp--mcp-7460ff)](https://registry.modelcontextprotocol.io/v0/servers?search=rwalp)
+[![Jack1893/rwalp-mcp MCP server](https://glama.ai/mcp/servers/Jack1893/rwalp-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Jack1893/rwalp-mcp)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp)
 [![mcptry](https://mcptry.com/badge/app.rwalp/rwalp-mcp)](https://mcptry.com/servers/app.rwalp/rwalp-mcp)
 [![Live Market Snapshot](https://rwalp.app/badge/market.svg)](https://rwalp.app)

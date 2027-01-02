@@ -1,0 +1,37 @@
+{
+  "name": "rwalp-mcp",
+  "version": "1.1.0",
+  "description": "Zero-dependency stdio-to-HTTP MCP bridge for RWA LP Terminal (https://rwalp.app/mcp) — live on-chain tokenized stock LP pools, My LP Tracker & autonomous USDC checkout.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://rwalp.app/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jack1893/rwalp-mcp.git"
+  },
+  "bin": {
+    "rwalp-mcp": "./bin/rwalp-mcp.js"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "rwa",
+    "defi",
+    "liquidity-pools",
+    "tokenized-stocks",
+    "uniswap-v3",
+    "x402",
+    "usdc",
+    "base",
+    "ai-agents"
+  ]
+}

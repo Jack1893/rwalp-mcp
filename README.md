@@ -5,24 +5,27 @@
 [![mcptry](https://mcptry.com/badge/app.rwalp/rwalp-mcp)](https://mcptry.com/servers/app.rwalp/rwalp-mcp)
 [![Live Market Snapshot](https://rwalp.app/badge/market.svg)](https://rwalp.app)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-10b981)](https://rwalp.app/openapi.json)
+[![x402 Base USDC](https://img.shields.io/badge/x402-USDC%20on%20Base-0052ff)](https://rwalp.app/api/x402/signals)
 [![Live Docs](https://img.shields.io/badge/Docs-rwalp.app%2Fdocs-3b82f6)](https://rwalp.app/docs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate)](./LICENSE)
 
-**Free REST JSON API + zero-install Remote MCP Server for live on-chain RWA (Real-World Asset) liquidity pools — tokenized US stocks & ETFs across Ethereum, Solana, Base, BNB Smart Chain (BSC), and Robinhood Chain.**
+**Free REST JSON API + zero-install Remote MCP Server (7 tools) + x402 Base USDC pay-per-call endpoints for live on-chain RWA (Real-World Asset) liquidity pools — tokenized US stocks & ETFs across Ethereum, Solana, Base, BNB Smart Chain (BSC), and Robinhood Chain.**
 
-Built for AI agents (Antigravity, ChatGPT, Codex, Claude, Cursor, Windsurf, OpenCode, LM Studio, Ollama, Grok), quant researchers, and DeFi liquidity providers who want **real on-chain Net LP Fees** instead of inflated headline APRs.
+Built for AI agents (Antigravity, ChatGPT, Codex, Claude, Cursor, Windsurf, OpenCode, LM Studio, Ollama, Grok, Coinbase AgentKit, OpenClaw), quant researchers, and DeFi liquidity providers who want **real on-chain Net LP Fees**, **My LP Tracker** (live multi-chain V3/CL position monitoring), and **autonomous USDC self-serve checkout**.
 
-- **Web Terminal:** https://rwalp.app
+- **Web Terminal & My LP Tracker:** https://rwalp.app
 - **Ultra-Light Live AI Markdown Briefs (~5 KB, zero-setup for Grok / `@grok` / ChatGPT / Perplexity / Claude web):** `https://rwalp.app/ai` · `https://rwalp.app/ai/NVDA` · `https://rwalp.app/ai/NVDA?capital=50000&days=14`
 - **API & MCP Developer Docs:** https://rwalp.app/docs
 - **Remote MCP Endpoint (Streamable HTTP):** `https://rwalp.app/mcp` ([1-Click Install in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=rwalp&config=eyJ1cmwiOiJodHRwczovL3J3YWxwLmFwcC9tY3AifQ==))
 - **Compact Pools REST API:** `https://rwalp.app/api/pools.json`
+- **x402 Pay-Per-Call (Base USDC, zero subscription):** `https://rwalp.app/api/x402/signals` (`$0.01`) · `https://rwalp.app/api/x402/wallet?address=0x...` (`$0.02`)
+- **Automated M2M USDC Pro Checkout:** `GET / POST https://rwalp.app/api/pro-checkout` (`$9/mo` or `$69/yr` on Base, Arbitrum, or Ethereum)
 - **OpenAPI 3.1 & ChatGPT Actions Specs:** `https://rwalp.app/openapi.json` · `https://rwalp.app/openapi-gpt.json`
 - **Live RSS Feed & Embeddable SVG Badges:** `https://rwalp.app/feed.xml` · `https://rwalp.app/badge/NVDA.svg`
 - **Agent Skill Guide:** `https://rwalp.app/skill.md`
 - **Glama Live Directory & Score (Grade A):** https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp
 - **AI Catalog / Server Card:** `https://rwalp.app/.well-known/ai-catalog.json` · `https://rwalp.app/.well-known/mcp/server-card.json`
-- **Free vs Pro Plans:** https://rwalp.app/pricing
+- **Free vs Pro Plans & Instant USDC Checkout:** https://rwalp.app/pricing
 
 ### Live Daily RWA LP Leaderboard (Auto-Updated via GitHub Actions)
 
@@ -59,19 +62,19 @@ Embed any stock ticker in Markdown: `[![NVDA LP](https://rwalp.app/badge/NVDA.sv
 
 ### Inspect & Test Online on Glama
 
-[![RWA LP Terminal MCP connector](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp)
-
-You can browse all 5 exposed tools, inspect live uptime and quality scores, or test `https://rwalp.app/mcp` directly in your browser using the [Glama MCP Connector listing](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp) and [MCP Inspector](https://glama.ai/mcp/inspector).
+[![RWA LP Terminal MCP connector](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp/badges/card.svg)](https://glama.ai/mcp/connectors/app.rwalp/rwalp-mcp)
 
 ---
 
-## Why Use RWA LP API / MCP Instead of Generic DEX Aggregators?
+## Why This API Exists
 
-Generic DeFi APIs report gross `fees24h / tvlUsd` APR on tokenized stock pools, which severely misleads LPs and AI agents:
-1. **Protocol Fee Switches:** Uniswap V3 (16.67%–25%), PancakeSwap V3 (32%–34%), Raydium (16%), and Base Aero (5% unstaked) deduct protocol fees before LPs get paid; Ethereum Community V3 takes 0%. **All RWA LP API fees and `$/1k` yields are Net LP Fees**, read directly from live on-chain state.
-2. **MM / JIT Dilution (`activeConc`):** On L2 pools where market makers concentrate liquidity at `100×–1,000×` around spot, passive ±20% LPs capture only a tiny fraction of total fees. We compute **swap-exact active-liquidity diluted `$/1k` (±20% and ±10%)** and classify every pool into `wide_v3`, `mm_tight`, or `oracle_amm`.
+Most DeFi aggregators report gross headline APR (`grossFees / totalTVL`), which breaks on tokenized stocks:
+
+1. **Live On-Chain Protocol Fee Switches:** Uniswap V3 takes 16.67%–25%, PancakeSwap V3 takes 32%–34%, Raydium takes 16%, Base Aero unstaked takes 5%, while Ethereum Community V3 takes 0%. Every fee figure here is **Net LP Fee** after live on-chain protocol fee deductions.
+2. **Active Liquidity / JIT Dilution (`activeConc`):** On L2 pools where market makers concentrate liquidity at `100×–1,000×` around spot, passive ±20% LPs capture only a tiny fraction of total fees. We compute **swap-exact active-liquidity diluted `$/1k` (±20% and ±10%)** and classify every pool into `wide_v3`, `mm_tight`, or `oracle_amm`.
 3. **Aero `ve(3,3)` Gauge Staking:** Tracks live on-chain `stakedPct` (staked LPs earn AERO emissions and 0% swap fees).
 4. **Metric Oracle AMM:** Active-bin pools with 0% fixed swap fee are evaluated via live **5-minute post-trade markout** (`metricMarkout7dPer1k`) rather than zero swap fees.
+5. **My LP Tracker:** Scans any EVM wallet's live unstaked V3 & Slipstream NFTs across Ethereum, Base, BSC & Robinhood Chain with exact `collect()` unclaimed fees, range health, pool share, and benchmark vs ±20%.
 
 ---
 
@@ -130,12 +133,20 @@ Endpoint: **`https://rwalp.app/mcp`** (Streamable HTTP JSON-RPC 2.0, MCP `2025-1
 claude mcp add --transport http rwalp https://rwalp.app/mcp
 ```
 
-### Codex CLI / Legacy stdio-only MCP Clients
+### Local stdio Bridge (Zero Dependencies — Node 18+ or Docker)
+This repository includes a lightweight zero-dependency stdio-to-Streamable-HTTP bridge ([bin/rwalp-mcp.js](./bin/rwalp-mcp.js)) and [Dockerfile](./Dockerfile) for stdio-only MCP hosts:
+
 ```bash
+# Run directly from GitHub via npx (no install)
+npx -y github:Jack1893/rwalp-mcp
+
+# Or via standard mcp-remote
 npx -y mcp-remote https://rwalp.app/mcp
 ```
 
-### Exposed MCP Tools (5)
+Pass `RWALP_API_KEY=rwalp_pro_...` in the environment to unlock Pro tools automatically.
+
+### Exposed MCP Tools (7)
 
 | Tool | Tier | Description |
 | --- | --- | --- |
@@ -143,42 +154,46 @@ npx -y mcp-remote https://rwalp.app/mcp
 | `compare_idle_vs_lp` | **Free** | Simulate 7d / 14d / 28d Net LP fees vs holding idle stock (`$0`) across Wide V3, Oracle AMM & MM-Tight L2 |
 | `inspect_pool_risks` | **Free** | Audit protocol fee switches, `activeConc` JIT dilution, Aero `ve(3,3)` `stakedPct`, LVR fee tier & Metric markout |
 | `get_rwa_market_summary` | **Free** | Live 5-chain TVL, 24h volume, 24h/7d Net LP fees, mechanism counts & top equities |
+| `activate_pro_checkout` | **Free / M2M** | Autonomous USDC checkout (`$9/mo` · `$69/yr` on Base/Arbitrum/ETH): omit `tx_hash` for treasury/USDC contracts, or pass confirmed `tx_hash` to receive an active `rwalp_pro_` key immediately |
 | `get_pro_market_signals` | **Pro** | Live 24h vs 7d yield spikes, hot Vol/TVL momentum, dilution/gauge watch, top wide yields & meme-stock spikes |
+| `track_lp_wallet` | **Pro** | **My LP Tracker**: live multi-chain EVM V3/CL positions across ETH, Base, BSC & Robinhood with exact USD value, live `collect()` unclaimed fees, range health & rebalance guidance |
 
 ---
 
-## Quickstart: Free REST API (`/api/pools.json`)
+## Quickstart: Free REST API, Automated USDC Checkout & x402 Pay-Per-Call
 
 ```bash
-# Top Wide V3 NVDA tokenized stock LP pools (>= $20k TVL, sorted by 7d Net $/1k)
+# 1. Top Wide V3 NVDA tokenized stock LP pools (>= $20k TVL, sorted by 7d Net $/1k)
 curl -s "https://rwalp.app/api/pools.json?ticker=NVDA&mechanism=wide_v3&minTvl=20000&sort=fee1k20_7d"
 
-# Compare Metric Oracle AMM pools by 7d 5-minute post-trade markout
-curl -s "https://rwalp.app/api/pools.json?mechanism=oracle_amm&minTvl=1000&sort=markout7d"
+# 2. Free preview of My LP Tracker for any EVM wallet
+curl -s "https://rwalp.app/api/pro/wallet?address=0xffff64cdd154cced29d4e1d6f269bcbf775e0675&preview=1"
 
-# Direct JSON-RPC MCP call via curl
-curl -s -X POST "https://rwalp.app/mcp" \
+# 3. Inspect x402 Pay-Per-Call terms ($0.01 signals / $0.02 wallet scan in USDC on Base Mainnet)
+curl -i "https://rwalp.app/api/x402/signals"
+
+# 4. Autonomous M2M Pro key activation after sending $9 or $69 USDC on Base/Arbitrum/ETH
+curl -s -X POST "https://rwalp.app/api/pro-checkout" \
   -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"compare_idle_vs_lp","arguments":{"ticker":"NVDA","capital_usd":50000,"horizon_days":28}}}'
+  -d '{"chain":"base","txHash":"0x...","plan":"monthly"}'
 ```
 
 See runnable zero-dependency scripts in [`examples/python_rwa_lp.py`](./examples/python_rwa_lp.py) and [`examples/node_mcp_client.mjs`](./examples/node_mcp_client.mjs), or import [`openapi.json`](./openapi.json) into ChatGPT Actions, Swagger, or Postman.
 
 ---
 
-## Free vs Pro Tiers
+## Free vs Pro vs x402 Pay-Per-Call
 
-| Feature | Free (`$0` · No Key) | Pro (`$29/mo` · `$290/yr`) |
-| --- | --- | --- |
-| Rate Limit (`/mcp` & `/api/*`) | **60 req/min** per IP | **300 req/min** (500,000 req/mo fair-use) |
-| Live RPC `/api/pool` Limit | 15 req/min | **60 req/min** |
-| Snapshot Freshness | 10 min Edge CDN | **≤60s priority cache** |
-| Pool Schema Fields | **21 Net LP fields** (incl. `poolType`) | **38 raw fields** (`raw=true`) |
-| Meme-Paired Stock Pools | Excluded | **Included** (`includeMemes=true`) |
-| Bulk CSV Export | JSON only | **Direct CSV** (`format=csv`) |
-| Pro Signals & 5th MCP Tool | — | `/api/pro/signals` & `get_pro_market_signals` |
+| Feature | Free (`$0` · No Key) | x402 Pay-Per-Call (Base USDC) | Pro (`$9/mo` · `$69/yr` USDC) |
+| --- | --- | --- | --- |
+| Authentication | None | HTTP `402` `PAYMENT-SIGNATURE` / `X-PAYMENT` | `X-API-Key` / `Bearer` / `?apiKey=` |
+| Rate Limit (`/mcp` & `/api/*`) | **60 req/min** per IP | Per-call micro-payment | **300 req/min** (500,000 req/mo fair-use) |
+| Snapshot Freshness | 10 min Edge CDN | **≤60s priority cache** | **≤60s priority cache** |
+| My LP Tracker (4 EVM Chains) | Teaser (`?preview=1`) | `/api/x402/wallet` (**`$0.02`**) | Unlimited + `track_lp_wallet` MCP + 5 saved wallets |
+| Pro Market Signals | — | `/api/x402/signals` (**`$0.01`**) | Unlimited + `get_pro_market_signals` MCP |
+| Raw Analytics Fields & CSV | 21 Net LP fields (JSON) | — | **38 raw fields**, meme pairs & direct **CSV** |
 
-Authenticate Pro requests via `X-API-Key: rwalp_pro_...`, `Authorization: Bearer ...`, or `?apiKey=...`. Request Pro access at **https://rwalp.app/pricing** or **info@rwalp.app**.
+Instant self-serve USDC checkout (human wallet or autonomous AI agent) on **Base**, **Arbitrum**, and **Ethereum**: **https://rwalp.app/pricing** · Contact: **info@rwalp.app**.
 
 ---
 

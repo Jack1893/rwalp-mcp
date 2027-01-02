@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "RWA LP Pools API & Remote MCP Server",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "summary": "Live on-chain REST API & zero-install Remote MCP server for RWA (Real-World Asset) liquidity pools — tokenized US stocks & ETFs across 5 blockchains.",
-    "description": "Query live on-chain RWA liquidity pools (tokenized stocks & ETFs including NVDA, TSLA, AAPL, GOOGL, MU, SPY, QQQ, SpaceX, Anthropic) across Ethereum, Solana, Base, BNB Smart Chain (BSC), and Robinhood Chain. Returns realized Net LP Fees after live on-chain protocol fee switches, ±20% and ±10% active-liquidity diluted $/1k yields, MM/JIT active concentration (activeConc), Aero ve(3,3) staked percentages, and Metric Oracle AMM 5-minute post-trade markout. Free tier requires zero API key (60 req/min per IP, 21 Net LP fields). Optional Pro tier ($29/mo or $290/yr via https://rwalp.app/pricing) unlocks 300 req/min (500k/mo fair-use), <=60s priority freshness, 38 raw fields, meme-stock pairs, CSV export, and /api/pro/signals. Remote MCP Server endpoint: https://rwalp.app/mcp (Streamable HTTP JSON-RPC 2.0).",
+    "description": "Query live on-chain RWA liquidity pools (tokenized stocks & ETFs including NVDA, TSLA, AAPL, GOOGL, MU, SPY, QQQ, SpaceX, Anthropic) across Ethereum, Solana, Base, BNB Smart Chain (BSC), and Robinhood Chain. Returns realized Net LP Fees after live on-chain protocol fee switches, ±20% and ±10% active-liquidity diluted $/1k yields, MM/JIT active concentration (activeConc), Aero ve(3,3) staked percentages, and Metric Oracle AMM 5-minute post-trade markout. Free tier requires zero API key (60 req/min per IP, 21 Net LP fields). Optional Pro tier ($9/mo or $69/yr via instant self-serve USDC checkout at https://rwalp.app/pricing) unlocks My LP Tracker (/api/pro/wallet & track_lp_wallet), 300 req/min (500k/mo fair-use), <=60s priority freshness, 38 raw fields, meme-stock pairs, CSV export, and /api/pro/signals. Remote MCP Server endpoint: https://rwalp.app/mcp (Streamable HTTP JSON-RPC 2.0).",
     "termsOfService": "https://rwalp.app/terms",
     "contact": {
       "name": "RWA LP Terminal (@Jack18vXv)",
@@ -30,6 +30,10 @@
     {
       "name": "Pro Signals",
       "description": "Yield spikes, hot Vol/TVL momentum, dilution watch, and top wide-range pools (Pro API key)"
+    },
+    {
+      "name": "My LP Tracker & Checkout",
+      "description": "Live multi-chain EVM LP position tracker (/api/pro/wallet), Pro key status, and instant USDC self-serve checkout"
     },
     {
       "name": "Analytics & Detail",
@@ -221,6 +225,136 @@
         }
       }
     },
+    "/api/pro/wallet": {
+      "get": {
+        "operationId": "trackLpWallet",
+        "tags": ["My LP Tracker & Checkout"],
+        "summary": "[Pro] My LP Tracker — live on-chain V3 & Slipstream LP positions, unclaimed fees & rebalance helper",
+        "description": "Scans live unstaked EVM V3/Slipstream LP NFTs across Ethereum (Community V3, Uniswap V3), Base (Aero, Aerodrome, Uniswap V3), BSC (PancakeSwap V3, Uniswap V3), and Robinhood Chain (Aero, Uniswap V3). With a Pro key returns exact USD values, live collect() unclaimed fees, range health, active share, vs ±20% benchmark, and rebalance guidance. Without a Pro key, pass preview=1 for a free teaser (counts & status only).",
+        "security": [{}, { "ApiKeyHeader": [] }, { "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "description": "Public EVM wallet address (0x followed by 40 hex characters)",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "chains",
+            "in": "query",
+            "description": "Optional comma-separated chain subset (ethereum,base,bsc,robinhood)",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "rwaOnly",
+            "in": "query",
+            "description": "Pass 1 or true to return only RWA tokenized stock/ETF pools",
+            "schema": { "type": "boolean", "default": false }
+          },
+          {
+            "name": "preview",
+            "in": "query",
+            "description": "Free tier preview mode (1 = teaser counts & range status without USD values or fees)",
+            "schema": { "type": "boolean", "default": false }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Live EVM LP positions payload (full for Pro, teaser for preview=1)" },
+          "400": { "description": "Invalid EVM wallet address" },
+          "401": { "description": "Invalid or expired Pro API key" },
+          "403": { "description": "Pro API key required (unless preview=1)" },
+          "429": { "description": "Rate limit exceeded" }
+        }
+      }
+    },
+    "/api/pro/status": {
+      "get": {
+        "operationId": "getProKeyStatus",
+        "tags": ["My LP Tracker & Checkout"],
+        "summary": "Validate a Pro API key and inspect active plan, expiration & rate limits",
+        "security": [{ "ApiKeyHeader": [] }, { "BearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Active Pro key metadata (plan, expiration, limits)" },
+          "401": { "description": "Missing, invalid, or expired Pro API key" }
+        }
+      }
+    },
+    "/api/pro-checkout": {
+      "get": {
+        "operationId": "getProCheckoutConfig",
+        "tags": ["My LP Tracker & Checkout"],
+        "summary": "Retrieve self-serve crypto USDC checkout treasury, accepted chains & pricing ($9/mo, $69/yr)",
+        "responses": {
+          "200": { "description": "Treasury address, USDC token contracts on Base/Arbitrum/Ethereum, and plan prices" }
+        }
+      },
+      "post": {
+        "operationId": "verifyUsdcCheckout",
+        "tags": ["My LP Tracker & Checkout"],
+        "summary": "Verify an on-chain USDC payment txHash and instantly provision or renew a Pro API key (human or M2M agent)",
+        "description": "Supports both browser checkout on rwalp.app and autonomous machine-to-machine (M2M) AI agent / trading bot checkout without a browser Origin header. Verifies confirmed ERC-20 USDC transfer to treasury on Base, Arbitrum, or Ethereum with atomic D1 anti-replay.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "chain": { "type": "string", "enum": ["base", "arbitrum", "ethereum"] },
+                  "txHash": { "type": "string", "description": "Confirmed 0x transaction hash containing >= 9 USDC (monthly) or >= 69 USDC (annual) transfer to treasury" },
+                  "plan": { "type": "string", "enum": ["monthly", "annual"] },
+                  "email": { "type": "string", "description": "Optional receipt/support email" },
+                  "renewKey": { "type": "string", "description": "Optional existing rwalp_pro_ key to extend in place" }
+                },
+                "required": ["chain", "txHash"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Pro API key provisioned or extended immediately" },
+          "400": { "description": "Pending, reverted, missing USDC transfer, or amount below $9 USDC" },
+          "409": { "description": "Transaction hash already redeemed (anti-replay)" },
+          "429": { "description": "Rate limit exceeded" }
+        }
+      }
+    },
+    "/api/x402/signals": {
+      "get": {
+        "operationId": "getX402ProSignals",
+        "tags": ["My LP Tracker & Checkout"],
+        "summary": "[x402 Pay-Per-Call · $0.01 USDC Base] Live Pro RWA market signals without subscription",
+        "description": "HTTP 402 (x402 v2 & v1) pay-per-call endpoint priced at $0.01 USDC on Base Mainnet (eip155:8453). Unauthenticated callers receive HTTP 402 with PAYMENT-REQUIRED header and Bazaar discovery metadata; retrying with PAYMENT-SIGNATURE or X-PAYMENT settles on-chain and returns the full Pro signals payload. Existing Pro API keys also pass through free.",
+        "security": [{}, { "ApiKeyHeader": [] }, { "BearerAuth": [] }],
+        "parameters": [
+          { "name": "chain", "in": "query", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 10, "minimum": 1, "maximum": 25 } }
+        ],
+        "responses": {
+          "200": { "description": "Full Pro market signals payload (with PAYMENT-RESPONSE header for x402 callers)" },
+          "402": { "description": "x402 Payment Required challenge ($0.01 USDC on Base, with Bazaar discovery metadata)" }
+        }
+      }
+    },
+    "/api/x402/wallet": {
+      "get": {
+        "operationId": "getX402LpWallet",
+        "tags": ["My LP Tracker & Checkout"],
+        "summary": "[x402 Pay-Per-Call · $0.02 USDC Base] Live My LP Tracker scan without subscription",
+        "description": "HTTP 402 (x402 v2 & v1) pay-per-call endpoint priced at $0.02 USDC on Base Mainnet (eip155:8453). Scans live unstaked EVM V3/Slipstream LP NFTs across Ethereum, Base, BSC & Robinhood Chain with exact USD values, live collect() unclaimed fees, range boundaries, and rebalance advice. Existing Pro API keys also pass through free.",
+        "security": [{}, { "ApiKeyHeader": [] }, { "BearerAuth": [] }],
+        "parameters": [
+          { "name": "address", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "chains", "in": "query", "schema": { "type": "string" } },
+          { "name": "rwaOnly", "in": "query", "schema": { "type": "boolean", "default": false } }
+        ],
+        "responses": {
+          "200": { "description": "Full My LP Tracker payload (with PAYMENT-RESPONSE header for x402 callers)" },
+          "402": { "description": "x402 Payment Required challenge ($0.02 USDC on Base, with Bazaar discovery metadata)" }
+        }
+      }
+    },
     "/api/market": {
       "get": {
         "operationId": "getFullRwaMarketSnapshot",
@@ -268,7 +402,7 @@
         "operationId": "getMcpDiscoveryManifest",
         "tags": ["Remote MCP Server"],
         "summary": "Remote MCP Server discovery manifest",
-        "description": "Returns transport metadata, supported MCP protocol versions, tier limits, client config snippet, and all 5 exposed MCP tools.",
+        "description": "Returns transport metadata, supported MCP protocol versions, tier limits, client config snippet, agentCheckout USDC metadata, and all 7 exposed MCP tools.",
         "responses": {
           "200": { "description": "MCP server discovery JSON" }
         }
@@ -277,7 +411,7 @@
         "operationId": "callRemoteMcpServer",
         "tags": ["Remote MCP Server"],
         "summary": "Streamable HTTP JSON-RPC 2.0 MCP Server endpoint",
-        "description": "Zero-install Remote MCP Server supporting MCP 2025-11-25, 2025-06-18, 2025-03-26, and 2024-11-05. Tools: find_stock_lp_pools, compare_idle_vs_lp, inspect_pool_risks, get_rwa_market_summary, and [Pro] get_pro_market_signals. JSON-RPC batches (1-20 items, max 64 KB) count each item against the rate limit.",
+        "description": "Zero-install Remote MCP Server supporting MCP 2025-11-25, 2025-06-18, 2025-03-26, and 2024-11-05. Tools: find_stock_lp_pools, compare_idle_vs_lp, inspect_pool_risks, get_rwa_market_summary, activate_pro_checkout (autonomous USDC M2M checkout), [Pro] get_pro_market_signals, and [Pro] track_lp_wallet. JSON-RPC batches (1-20 items, max 64 KB) count each item against the rate limit.",
         "security": [{}, { "ApiKeyHeader": [] }, { "BearerAuth": [] }],
         "requestBody": {
           "required": true,
